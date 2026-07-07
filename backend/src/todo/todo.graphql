@@ -1,0 +1,26 @@
+type Todo {
+  id: Int!
+  title: String!
+  completed: Boolean!
+  createdAt: String!
+}
+
+input CreateTodoInput {
+  title: String!
+}
+
+input UpdateTodoInput {
+  title: String
+  completed: Boolean
+}
+
+type Query {
+  todos: [Todo!]!
+  todo(id: Int!): Todo
+}
+
+type Mutation {
+  createTodo(input: CreateTodoInput!): Todo!
+  updateTodo(id: Int!, input: UpdateTodoInput!): Todo!
+  deleteTodo(id: Int!): Todo!
+}
